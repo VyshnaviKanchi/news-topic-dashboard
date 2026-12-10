@@ -31,7 +31,10 @@ with tab2:
     st.plotly_chart(px.line(d, x="Timestamp", y="Frequency", color="Topic name"), width='stretch')
 
 with tab3:
-    s = docs[docs["topic"] != -1].sample(min(8000, len(docs)), random_state=1)
+    pts = docs[docs["topic"] != -1]
+    s = pts.sample(min(8000, len(pts)), random_state=1).copy()
     s["Topic name"] = s["topic"].map(names)
     fig = px.scatter(s, x="x", y="y", color="Topic name", hover_data=["headline"], opacity=0.6)
-    st.plotly_chart(fig, width='stretch')
+    if len(names) > 15:
+        fig.update_layout(showlegend=False)
+    st.plotly_chart(fig, width="stretch")
