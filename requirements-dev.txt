@@ -1,0 +1,10 @@
+bertopic
+sentence-transformers
+umap-learn
+hdbscan
+gensim
+scikit-learn
+pandas
+pyarrow
+plotly
+streamlit
